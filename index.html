@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Un rinconcito para Ashly</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #fffaf2;
+      font-family: "Trebuchet MS", sans-serif;
+      background: linear-gradient(160deg, #163f45, #286c61 55%, #e49378);
+    }
+
+    .escena {
+      position: relative;
+      width: min(900px, 100%);
+      min-height: 600px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 3px solid #fff8dfaa;
+      border-radius: 32px;
+      box-shadow: 0 24px 70px #102e3355;
+      background:
+        radial-gradient(ellipse at 75% 18%, #fff3bd 0 5%, transparent 5.5%),
+        linear-gradient(#f7ad8a 0%, #f6d19b 38%, #75ae87 39%, #22645a 75%);
+    }
+
+    .montanas {
+      position: absolute;
+      inset: 20% 0 auto;
+      width: 100%;
+      height: 45%;
+    }
+
+    .paisaje {
+      position: absolute;
+      inset: auto 0 0;
+      width: 100%;
+      height: 49%;
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 2;
+      width: min(500px, calc(100% - 36px));
+      padding: 30px 24px;
+      text-align: center;
+      border: 1px solid #fff9;
+      border-radius: 26px;
+      background: #183f3b99;
+      box-shadow: 0 12px 40px #173a3740;
+      backdrop-filter: blur(7px);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #ffe9aa;
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 7vw, 3.7rem);
+      text-shadow: 0 3px 12px #16453d88;
+    }
+
+    .subtitulo { margin: 0 0 22px; font-size: 1.05rem; }
+
+    .llave {
+      width: 92px;
+      height: 92px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      background: linear-gradient(145deg, #ff82a4, #ec4f78);
+      box-shadow: 0 8px 0 #b93961, 0 14px 28px #291b2955;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .llave:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 0 #b93961, 0 18px 30px #291b2955;
+    }
+
+    .pista { margin: 18px 0 0; color: #fff0cf; font-size: .9rem; }
+
+    .control-musica {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 1px solid #fff9;
+      border-radius: 20px;
+      color: #fffaf2;
+      cursor: pointer;
+      background: #ffffff22;
+    }
+
+    .control-musica:hover { background: #ffffff40; }
+
+    .carta {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #102b2acc;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s ease;
+    }
+
+    .carta.abierta { opacity: 1; visibility: visible; }
+
+    .papel {
+      position: relative;
+      width: min(490px, 100%);
+      padding: 36px 30px;
+      color: #593f50;
+      border: 5px solid #fff;
+      border-radius: 12px 30px 12px 30px;
+      background: linear-gradient(135deg, #fff4c9, #ffe0e8 55%, #e2f5dc);
+      box-shadow: 0 18px 60px #0005;
+      transform: translateY(20px) rotate(-1deg);
+      transition: transform .3s ease;
+    }
+
+    .abierta .papel { transform: translateY(0) rotate(0); }
+
+    .papel h2 {
+      margin: 0 0 16px;
+      color: #d34e76;
+      font-family: Georgia, serif;
+      font-size: 2rem;
+    }
+
+    .papel p { line-height: 1.7; }
+    .firma { color: #d34e76; font-weight: bold; }
+
+    .cerrar {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      border: 0;
+      color: #87566b;
+      font-size: 1.6rem;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .flor {
+      position: absolute;
+      z-index: 1;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      filter: drop-shadow(0 5px 5px #183d3944);
+      animation: bailar 3s ease-in-out infinite alternate;
+    }
+
+    .flor.uno { left: 7%; bottom: 12%; }
+    .flor.dos { right: 7%; bottom: 16%; animation-delay: .6s; }
+    .flor.tres { left: 16%; top: 17%; animation-delay: 1s; }
+
+    @keyframes bailar {
+      to { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    @media (max-width: 520px) {
+      .escena { min-height: 640px; }
+      .flor.tres { top: 8%; left: 5%; }
+      .contenido { padding: 26px 18px; }
+      .papel { padding: 34px 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="escena">
+    <svg class="montanas" viewBox="0 0 900 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 220 170 55 320 210 490 35 700 225 820 90 900 175v125H0Z"
+            fill="#547f70"/>
+      <path d="m120 105 50-50 47 51-33-14-17 16-18-14Z"
+            fill="#fff0d0" opacity=".8"/>
+      <path d="m437 88 53-53 53 55-36-16-18 17-17-15Z"
+            fill="#fff0d0" opacity=".8"/>
+      <path d="M0 235q180-45 360 0t540-5v70H0Z" fill="#39725f"/>
+    </svg>
+
+    <svg class="paisaje" viewBox="0 0 900 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 90q180-45 330 0t280 0q150-40 290 0v210H0Z" fill="#23634f"/>
+      <path d="M0 155q170-55 350 0t300 0q140-35 250 0v145H0Z" fill="#174d46"/>
+      <path d="M360 300q100-95 5-170 145 60 90 170M470 300q70-70 18-118 105 54 50 118"
+            fill="#72b9a2" opacity=".9"/>
+      <g fill="#367e55">
+        <path d="M30 300q30-150 85-205 20 130-85 205"/>
+        <path d="M85 300q-5-130-65-175 5 120 65 175"/>
+        <path d="M820 300q25-160 80-215 18 130-80 215"/>
+        <path d="M865 300q0-125-55-175 5 115 55 175"/>
+      </g>
+    </svg>
+
+    <span class="flor uno" aria-hidden="true">🌺</span>
+    <span class="flor dos" aria-hidden="true">🌸</span>
+    <span class="flor tres" aria-hidden="true">🦋</span>
+
+    <section class="contenido">
+      <h1>Para Ashly</h1>
+      <p class="subtitulo">Un pedacito de selva, flores y cariño hecho para ti 🌿</p>
+      <button class="llave" id="abrir" aria-label="Abrir la carta">💖</button>
+      <p class="pista">Toca el corazón para descubrir tu carta</p>
+      <button class="control-musica" id="control-musica">♫ Poner música</button>
+    </section>
+  </main>
+
+  <audio id="musica" src="Her's - Harvey.mp3" loop preload="none"></audio>
+
+  <div class="carta" id="carta" role="dialog" aria-modal="true" aria-labelledby="titulo-carta">
+    <article class="papel">
+      <button class="cerrar" id="cerrar" aria-label="Cerrar la carta">×</button>
+      <h2 id="titulo-carta">Hola, Ashly 🌷</h2>
+      <p>
+        Quería regalarte un rinconcito tan bonito como tú:
+        lleno de colores, flores y un poquito de magia.
+      </p>
+      <p>
+        Ojalá esta pequeña sorpresa te saque una sonrisa.
+        Que nunca te falten motivos para brillar y días tan
+        hermosos como este paisaje. 💛
+      </p>
+      <p class="firma">Con mucho cariño, para ti 💌</p>
+    </article>
+  </div>
+
+  <script>
+    const carta = document.getElementById("carta");
+    const musica = document.getElementById("musica");
+    const controlMusica = document.getElementById("control-musica");
+
+    async function reproducirMusica() {
+      try {
+        await musica.play();
+        controlMusica.textContent = "♫ Pausar música";
+      } catch {
+        controlMusica.textContent = "No se pudo cargar la música";
+      }
+    }
+
+    document.getElementById("abrir").addEventListener("click", () => {
+      carta.classList.add("abierta");
+      reproducirMusica();
+    });
+
+    controlMusica.addEventListener("click", () => {
+      if (musica.paused) {
+        reproducirMusica();
+      } else {
+        musica.pause();
+        controlMusica.textContent = "♫ Poner música";
+      }
+    });
+
+    document.getElementById("cerrar").addEventListener("click", () => {
+      carta.classList.remove("abierta");
+    });
+
+    carta.addEventListener("click", (evento) => {
+      if (evento.target === carta) carta.classList.remove("abierta");
+    });
+
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") carta.classList.remove("abierta");
+    });
+  </script>
+</body>
+</html>
